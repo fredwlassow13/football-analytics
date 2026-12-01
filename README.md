@@ -4,6 +4,16 @@ Plataforma de análise de futebol em Python 3.13, FastAPI e PostgreSQL 17,
 organizada como monólito modular. O desenvolvimento começa pela Copa do Mundo
 2022, aprofundando uma partida antes de replicar as análises.
 
+## Estrutura do repositório
+
+- [`backend/`](backend/) reúne a API FastAPI, os cálculos Python, a ingestão,
+  as migrações, os scripts e os testes.
+- [`frontend/`](frontend/) contém a Mesa Tática, com Visão geral e Ataque.
+- [`docs/`](docs/) reúne a documentação do projeto. O Compose fica na raiz,
+  e as exportações locais de referência continuam em `outputs/`.
+
+O piloto usa um único endereço local. O FastAPI serve a Mesa Tática e a API.
+
 ## Estado atual
 
 | Área | Implementado |
@@ -17,8 +27,8 @@ organizada como monólito modular. O desenvolvimento começa pela Copa do Mundo
 | Estatísticas ofensivas | Agregações individuais/coletivas de passes, finalizações, chutes ao alvo, dribles e xG; resumo unificado por período e junção aos listados |
 | Análise tática | Formações registradas, mudanças de posição, participação e catálogo automático de trechos |
 | Visualização | Mapas de finalizações, vista do gol, redes de passes e heatmaps individuais de ações |
-| Armazenamento analítico | Participação persistida com versão e hashes das fontes; demais análises ainda em memória/scripts |
-| API | Competições, temporadas, partidas e participação de um cálculo explícito |
+| Armazenamento analítico | Participação persistida no banco, 64 exportações analíticas auditadas e cache em memória para a API |
+| API | Competições, temporadas, partidas, participação, resumos, eventos, redes de passes e heatmaps |
 | Auditoria | Execuções, erros e respostas originais com SHA-256 |
 
 Os dados são carregados por comandos explícitos: não acompanham o código no Git.
@@ -32,10 +42,9 @@ e exclui intervalos entre períodos e disputa de pênaltis. **Não equivale a te
 bola em jogo nem a minutos estatísticos convencionais usados em indicadores por 90.**
 A definição completa está em [participação temporal](docs/analytics/elapsed-on-field.md).
 
-Implementação em módulos, conferência por scripts, persistência e disponibilidade
-na API são estados distintos. Os endpoints atuais ainda não expõem as novas
-estatísticas ofensivas, redes ou heatmaps. O plano de consolidação está em
-[análises e roteiro](#análises-táticas-estado-e-roteiro).
+Os endpoints de análise reutilizam os executores e normalizadores existentes.
+Consulte os [recursos e filtros da API analítica](docs/analytics/match-analysis-api.md)
+e o [roteiro da interface de estudo](#análises-táticas-estado-e-roteiro).
 
 ## Executar com Docker
 
@@ -47,6 +56,7 @@ docker compose up --build -d
 
 O Compose aguarda o PostgreSQL e aplica as migrações antes de iniciar a API.
 
+- Mesa Tática: <http://localhost:8000/mesa-tatica/>
 - Processo: <http://localhost:8000/health>
 - Disponibilidade do banco: <http://localhost:8000/health/ready>
 - Documentação OpenAPI: <http://localhost:8000/docs>
@@ -67,17 +77,20 @@ Abra a pasta `football-analytics` como raiz do workspace:
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -c constraints.txt -e '.[dev,visualization]'
+python -m pip install -c backend/constraints.txt -e './backend[dev,visualization]'
 ```
 
-Se ainda não houver `.env`, copie `.env.example` para `.env`. O exemplo usa o
-PostgreSQL local na porta 5433. Nunca versione `.env` ou `.venv`.
+Crie `backend/.env` a partir de `backend/.env.example` ou mova sua
+configuração local da raiz para `backend/.env`. O exemplo aponta para o
+PostgreSQL na porta 5433. Execute os comandos Python e Alembic dos exemplos
+a partir de `backend/`, com a `.venv` da raiz ativa.
 
 Para executar a API fora do Docker:
 
 ```sh
 docker compose up -d db
 docker compose stop backend
+cd backend
 alembic upgrade head
 uvicorn football_analytics.main:app --reload
 ```
@@ -87,7 +100,7 @@ não encontrar Ruff, MyPy ou Pytest, ative novamente o ambiente virtual.
 
 ## Reproduzir o recorte validado
 
-Com `.venv` ativo, banco disponível e migrações aplicadas, execute nesta ordem:
+Em `backend/`, com a `.venv` ativa, banco disponível e migrações aplicadas, execute nesta ordem:
 
 ```sh
 python -m football_analytics.ingestion.catalog --competition 43 --season 106
@@ -116,11 +129,11 @@ cálculo, preservando o anterior.
 Detalhes: [catálogo](docs/ingestion/catalog.md) e
 [pipeline de participação](docs/ingestion/participation.md).
 
-Esses comandos reproduzem a ingestão e a participação. As conferências SQL e
-exportações táticas posteriores foram executadas por scripts de terminal; ainda
-não existe um comando único versionado que reproduza todas elas. Essa integração
-é uma pendência do roteiro. Os artefatos em `outputs/` são locais e ignorados pelo
-Git; não são necessários para executar a API atual.
+Esses comandos reproduzem a ingestão e a participação. A exportação analítica
+tem comandos por partida e por temporada. A auditoria em lote usa as fontes
+locais e um relatório de conciliação de placares. Os artefatos em `outputs/` são
+ignorados pelo Git. A API atual consulta o banco. Consulte a
+[validação das exportações da Copa 2022](#validação-das-exportações-da-copa-2022).
 
 ## Consultar a API
 
@@ -129,17 +142,82 @@ Git; não são necessários para executar a API atual.
 | `GET /api/v1/providers/statsbomb/competitions` | Prévia externa; acessa StatsBomb; `country`, `limit`, `offset` |
 | `GET /api/v1/competitions` | Banco; paginação `limit`/`offset` |
 | `GET /api/v1/competitions/{id}/seasons` | Banco; UUID interno da competição |
-| `GET /api/v1/matches` | Banco; filtro `season_id`, paginação `limit`/`offset` |
+| `GET /api/v1/matches` | Banco; filtros `season_id` e `statsbomb_id`, paginação `limit`/`offset` |
+| `GET /api/v1/matches/{id}` | Metadados da partida pelo UUID interno |
 | `GET /api/v1/matches/{id}/participation?calculation_id={uuid}` | Banco; resultado do cálculo solicitado para a partida |
+| `GET /api/v1/matches/{id}/analysis/summary` | Métricas por equipe ou jogador, com cobertura e proveniência |
+| `GET /api/v1/matches/{id}/analysis/events` | Eventos paginados, coordenadas, relógio e detalhes de passes e finalizações |
+| `GET /api/v1/matches/{id}/analysis/xg-evolution` | xG acumulado no recorte, com relógio e cobertura por evento |
+| `GET /api/v1/matches/{id}/analysis/pass-network` | Rede de passes da equipe, com filtro por jogador e IDs dos eventos |
+| `GET /api/v1/matches/{id}/analysis/heatmap` | Grade de origens de passes ou atividade de um jogador |
 
 Use o UUID **interno** da partida e o UUID emitido pelo comando de cálculo. O
 endpoint de participação retorna nomes, titularidade, evidência, duração em
 milissegundos, apresentação legível e intervalos. Uma duração ausente é `null`;
 não é convertida em zero. Cálculo inexistente ou de outra partida retorna 404;
 parâmetros inválidos retornam 422. Falhas SQLAlchemy recebem resposta 503.
-O limite 100 nas listagens significa registros por página, não cota de requisições.
+As rotas de análise usam o UUID interno da partida e aceitam `team_id` e
+`player_id` da StatsBomb e o parâmetro repetível `period`. Veja os formatos, estados
+de cobertura e a política de [reutilização de resultados](docs/analytics/match-analysis-api.md).
+
+## Copa América 2024 e visão Equipes
+
+O banco local inclui as 32 partidas da Copa América 2024. O manifesto em
+outputs/audits/statsbomb-copa-america-2024 registra a revisão da fonte e os
+hashes. O comando abaixo roda a pré-validação por padrão. Use --apply para
+gravar as partidas, fases, disputas e participação após aplicar as migrações.
+
+```sh
+python -m football_analytics.ingestion.season_import \
+  --database-url "$DATABASE_URL" --competition 223 --season 282 \
+  --expected-matches 32 --audit-dir ../outputs/audits/statsbomb-copa-america-2024
+```
+
+A página **Equipes** mostra tentativas de drible e dribles completos por jogo ou
+por 90 minutos registrados, com cobertura e links para cada partida. Consulte
+também a [comparação de fontes para clubes brasileiros e sul-americanos](docs/integrations/brazil-club-data.md).
+
+## Validação das exportações da Copa 2022
+
+A exportação em lote seleciona a temporada registrada no PostgreSQL, exige a
+quantidade esperada de partidas e registra falhas por partida. Use um diretório
+novo para reproduzir os resultados a partir do banco já carregado. A exportação 1.1.0 inclui as redes
+por janela tática usadas pela Mesa Tática.
+
+```sh
+python -m football_analytics.analytics.match_export_batch \
+  --database-url "$DATABASE_URL" --competition-id 43 --season-id 106 \
+  --expected-matches 64 --output-dir ../outputs/results-reexport
+```
+
+Para auditar as exportações de referência, use o índice original, a cópia
+auditada de eventos e escalações e o relatório SQL da importação.
+
+```sh
+python scripts/validate_match_exports.py ../outputs/results/index.json \
+  ../outputs/batches/world-cup-2022-events-import/*/score-report.json \
+  --sources ../outputs/audits/statsbomb-2022-2026-11-13/sources \
+  --expected-matches 64 > ../outputs/results/validation-2026-11-19.json
+```
+
+Em 19/11/2026, passaram as **64 exportações** (índice e exportação 1.0.0,
+catálogo 1.6.0). O relatório separado verifica tamanhos, hashes dos JSONs e das
+fontes auditadas, contratos, versões, escalações, cobertura de xG contra a fonte bruta e gols de
+finalizações por equipe. A evidência SQL concilia o placar com gols contra e
+exclui a disputa. Na final, os dois relatórios registram IDs diferentes para o
+mesmo SHA-256 de eventos. A auditoria compara o conteúdo pelo hash e mantém
+ambos os IDs no relatório.
+
+A cobertura inclui 386.545 valores disponíveis, 268.212 desconhecidos e 33.003
+não aplicáveis. Entre as respostas estruturadas, 962 estão disponíveis, 190 em
+revisão e 64 indisponíveis. As revisões abrangem 123 redes de passes, 64 análises
+de ataque e 3 análises de fragmentos de posse. As 64 janelas táticas do lote
+estão marcadas como indisponíveis no executor estruturado. Esses estados
+descrevem a cobertura dentro de exportações válidas.
 
 ## Qualidade e testes
+
+Execute os comandos Python a partir de `backend/`.
 
 ```sh
 ruff check .
@@ -152,7 +230,7 @@ Os testes que exigem PostgreSQL são ignorados quando `TEST_DATABASE_URL` não e
 definido. Para rodar a suíte completa, crie um banco separado uma única vez:
 
 ```sh
-docker compose exec db createdb -U football football_test
+docker compose -f ../docker-compose.yml exec db createdb -U football football_test
 ```
 
 Se ele já existir, pule a criação e execute:
@@ -166,6 +244,11 @@ Nunca aponte os testes ao banco principal. Alguns testes de pipeline preservam
 fixtures/auditoria no banco de testes; outros usam rollback. As consultas externas
 são simuladas nos testes automatizados. Há um aviso de depreciação na integração
 TestClient/HTTPX das versões atuais, sem falhas na suíte validada.
+
+Com `initdb` e `pg_ctl` no PATH, `python scripts/test_postgresql.py` cria um
+cluster isolado, migra o banco, roda a suíte e encerra o cluster. Em 19/11/2026,
+foram **2.500 testes aprovados, sem testes ignorados**, com PostgreSQL 18 e o
+aviso TestClient/HTTPX já registrado.
 
 O GitHub Actions verifica lint, formatação, tipos, ciclo de migrações em banco
 isolado, testes e build Docker. SQLAlchemy é usado com SQL explícito; ainda não há
@@ -198,16 +281,16 @@ preditivos com separação temporal entre treino e avaliação.
 
 | Análise | Implementado e conferido | Pendências |
 | --- | --- | --- |
-| Finalizações e gols | Adapter, resultados individuais/coletivos, recortes, parte do corpo, técnica, tipo, mapas e conciliação SQL | API e tratamento do placar com gols contra; gols de Shot não substituem o placar completo |
-| Chutes ao alvo | Definição e agregações por jogador/equipe no mesmo recorte | Exposição na API |
-| xG | Valores da StatsBomb, agregações individuais/coletivas, cobertura e separação de pênaltis/não pênaltis; mapa com áreas proporcionais | Evolução temporal e exposição na API; não é um modelo próprio de xG |
-| Passes | Tentados, completos, não completos, desconhecidos e aproveitamento por jogador/equipe; destinatário, tipo e recortes; conciliação SQL | API e atributos de criação/progressão |
-| Dribles | Tentativas, completos, incompletos e aproveitamento por jogador/equipe, com recortes e conciliação SQL | Exposição na API |
+| Finalizações e gols | Adapter, resultados individuais/coletivos, recortes, parte do corpo, técnica, tipo, mapas e conciliação SQL | Expor o placar reconciliado com gols contra em um recurso próprio |
+| Chutes ao alvo | Definição, agregações por jogador/equipe e consulta pela API | Apresentação na interface |
+| xG | Valores da StatsBomb, agregações individuais/coletivas, cobertura e separação de pênaltis/não pênaltis; mapa com áreas proporcionais | Expor a série temporal agregada. Os eventos e resumos da API já incluem o xG da StatsBomb |
+| Passes | Tentados, completos, não completos, desconhecidos e aproveitamento por jogador/equipe; destinatário, tipo e recortes; conciliação SQL | Apresentação dos atributos de criação e progressão na interface |
+| Dribles | Tentativas, completos, incompletos e aproveitamento por jogador/equipe, com recortes, conciliação SQL e API | Apresentação na interface |
 | Redes de passes | Conexões dirigidas, IDs de origem, médias das origens dos passes e camisas reais; seleção por trechos | Consulta integrada, filtros de apresentação e comparação com escala consistente |
 | Formações e posições | Starting XI, Tactical Shift, comparação de registros e linha temporal combinada com presença em campo | Resumos por formação/trecho; não inferir posições ausentes entre registros |
-| Heatmaps individuais | Origens de passes e seleção geral de ações com bola, defensivas, disputas e outras ações; grade, contagens, percentuais, composição e renderização | Filtros explícitos por grupo/tipo, comparação padronizada e integração na API |
+| Heatmaps individuais | Origens de passes e seleção geral de ações com bola, defensivas, disputas e outras ações; grade, contagens, percentuais, composição e renderização | A API oferece origens de passes e atividade geral. Filtros por grupo/tipo e comparação padronizada seguem no roteiro |
 | Heatmaps por equipe | Coordenadas dos eventos disponíveis | Agregação e apresentação próprias |
-| Ações defensivas | Adapters, resumo por jogador/equipe, integração aos listados/participação e mapas por tipo/grupo/período, com IDs e cobertura | API; auditoria reutilizável do instante de cada evento no bloco 5 |
+| Ações defensivas | Adapters, resumo por jogador/equipe, integração aos listados/participação e mapas por tipo/grupo/período, com IDs e cobertura | O resumo está na API. A consulta aos mapas defensivos por grupo e a auditoria temporal seguem no roteiro |
 | Interceptações e recuperações | Contratos e adapters com resultados explícitos e flags ausentes preservados; 143 eventos da final conciliados individualmente com SQL | Agregações por jogador/equipe, recortes comuns e integração ao resumo defensivo |
 | Duelos e desarmes registrados | Contrato, adapter e agregações por jogador/equipe; resultados separados e conferência SQL dos 98 eventos Duel | Integração dos recortes, participação e resumo defensivo; não reduzir resultados distintos a um único booleano |
 | Disputas aéreas | Vitórias explicitamente marcadas e derrotas Aerial Lost, preservando o tipo original; contagens e aproveitamento por jogador/equipe conferidos com SQL | Integração ao resumo defensivo e filtros comuns; não somar novamente eventos já usados em passes ou finalizações |
@@ -453,17 +536,19 @@ concluídos de cálculo não significam persistência ou disponibilidade na API.
    - [x] Integrar ações e finalizações aos fragmentos de posse; validar vínculos e diagnósticos com SQL.
    - [x] Separar contexto de bolas paradas e jogo corrido por evento/fragmento, com desconhecidos explícitos, seletor para ações e conciliação SQL; ver [política e cobertura](docs/analytics/play-phases.md).
    - [x] Criar evolução temporal e recortes por situação do placar, tratando gol contra e alterações de placar; núcleo, seletor e exportação local conferidos nas 64 partidas, com desconhecidos explícitos. Ver [evolução e placar](docs/analytics/match-evolution.md).
-   - [x] Avaliar xG ao longo do jogo e métricas de criação; acumulados e grupos por placar com fórmulas, cobertura e pares passe–chute documentados em [evolução da partida](docs/analytics/match-evolution.md). Integração ao executor/API permanece no bloco 5.
+   - [x] Avaliar xG ao longo do jogo e métricas de criação; acumulados e grupos por placar com fórmulas, cobertura e pares passe–chute documentados em [evolução da partida](docs/analytics/match-evolution.md). O [executor por situação do placar](docs/analytics/score-state-executor.md) já integra recortes numéricos. A série temporal permanece no núcleo e no exportador local.
 5. **Integração e expansão.**
    - [ ] Transformar as conferências temporais/espaciais dos scripts em validações reutilizáveis para todos os jogadores.
-   - [ ] Criar um fluxo reproduzível por partida, sem IDs fixos nos comandos gerais.
-   - [ ] Definir persistência/cache dos resultados táticos, com versão e hashes; preservar as fontes originais.
-   - [ ] Expor endpoints de consulta para resumos, eventos, redes e heatmaps, sem cargas implícitas por GET.
-   - [ ] Manter cálculo no backend e entregar dados em JSON para frontend interativo.
-   - [ ] Permitir selecionar partida, equipe/jogador, períodos, trecho, ações e resolução; consultar os eventos de cada célula/conexão.
-   - [ ] Gerar PNG/SVG sob demanda; não materializar imagens para toda combinação de filtros.
+   - [x] Exportar pelo executor por partida ou temporada, com seleção parametrizada e registro de falhas em lote.
+   - [x] Usar fontes auditadas e participação no PostgreSQL e reutilizar resultados da API em cache por versão, hashes e recorte.
+   - [x] Expor resumos, eventos, redes de passes e heatmaps na API, com filtros compartilhados e consultas somente leitura.
+   - [x] Entregar o piloto da final Argentina × França com Visão geral, Ataque, evolução de xG, mapa de finalizações e rede de passes.
+   - [x] Liberar o seletor das 64 partidas, com filtros de competição, temporada, fase e seleção.
+   - [x] Filtrar o piloto por equipe, jogador e período e inspecionar finalizações.
+   - [ ] Ampliar a navegação temática e os filtros por trecho, ação e resolução. Expor os eventos de células e conexões na interface.
+   - [x] Gerar PNG e SVG sob demanda para os gráficos do piloto.
    - [ ] Atualizar documentação específica, executar as verificações completas e revisar antes de publicar no GitHub.
-   - [ ] Processar e validar os eventos das 64 partidas da Copa 2022, com execução em lote e registro de falhas por partida.
+   - [x] Validar os 64 resultados da Copa 2022 com índice, fontes auditadas, cobertura e conciliação de placares. Ver [validação das exportações](#validação-das-exportações-da-copa-2022).
    - [ ] Avaliar cobertura e comparabilidade entre competições/temporadas antes de ampliar o escopo.
    - [ ] Investigar novos fornecedores somente para lacunas confirmadas; avaliar modelos preditivos em etapa posterior.
 
@@ -476,8 +561,8 @@ efeito causal de uma substituição ou mudança de formação.
 
 Os PNGs/SVGs atuais são instrumentos de conferência e exportação. A lógica de
 seleção/agregação é independente de Matplotlib e pode alimentar uma interface
-interativa. A camada visual do navegador e os endpoints ainda precisam ser
-implementados; não será necessário reescrever as regras de cálculo por isso.
+interativa. A API já entrega os dados de análise. A interface do navegador
+está em [`frontend/`](frontend/).
 
 Preservar dados históricos e resultados identificáveis. Consultar uma partida não
 deve apagar seus eventos nem exigir nova busca externa. Medir volume e desempenho
@@ -576,5 +661,6 @@ brutos, incluindo três partidas com gols contra, sem divergências. Esta valida
 não executa SQL. Fórmulas, comando e cobertura em
 [evolução da partida](docs/analytics/match-evolution.md).
 Ruff, formatação e mypy aprovados; **2.289 testes passaram e 16 foram ignorados**,
-com o aviso TestClient/HTTPX já conhecido. Integração ao executor/API, duração e
-percentual de posse e mudanças de elegibilidade durante a disputa continuam pendentes.
+com o aviso TestClient/HTTPX já conhecido. A exposição da série temporal pela
+API, duração e percentual de posse e mudanças de elegibilidade durante a disputa
+continuam pendentes.

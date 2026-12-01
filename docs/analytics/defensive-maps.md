@@ -1,5 +1,7 @@
 # Mapas defensivos por tipo, grupo e período
 
+Execute os comandos Python a partir de `backend/`, com o ambiente virtual da raiz ativo.
+
 Política `unique_defensive_and_aerial_sources`, versão `1.0.0`. Seleção e grade em
 `ingestion/defensive_map.py`; apresentação em `visualization/defensive_map.py`.
 O cálculo independe de Matplotlib; seus pontos, células e IDs podem alimentar
@@ -71,19 +73,19 @@ e IDs de cada célula. Requer as dependências de visualização instaladas.
 ```sh
 python scripts/export_defensive_maps.py --database-url "$DATABASE_URL" \
   --match-id 3869685 --periods 1 2 --compare-periods \
-  --output outputs/maps/defense/team-periods
+  --output ../outputs/maps/defense/team-periods
 
 python scripts/export_defensive_maps.py --database-url "$DATABASE_URL" \
   --match-id 3869685 --group recoveries \
-  --output outputs/maps/defense/recoveries
+  --output ../outputs/maps/defense/recoveries
 
 python scripts/export_defensive_maps.py --database-url "$DATABASE_URL" \
   --match-id 3869685 --event-types Pressure --periods 1 2 3 4 \
-  --output outputs/maps/defense/pressures
+  --output ../outputs/maps/defense/pressures
 
 python scripts/export_defensive_maps.py --database-url "$DATABASE_URL" \
   --match-id 3869685 --team-id 779 --player-id 5503 \
-  --output outputs/maps/defense/messi
+  --output ../outputs/maps/defense/messi
 ```
 
 Outras opções: `--group aerials`, `--mode percentage`, `--columns`, `--rows`.

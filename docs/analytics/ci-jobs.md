@@ -15,7 +15,7 @@ Os relatórios JUnit são armazenados por suíte durante 14 dias, inclusive apó
 
 `configs/test-suites.json` atribui cada arquivo test_*.py a exatamente uma suíte. Alguns arquivos testam tanto execução quanto scripts; são executados integralmente na suíte scripts. O runner rejeita arquivos novos sem atribuição, arquivos removidos, duplicações e suítes vazias. Ao criar um arquivo de teste, acrescente-o à suíte correspondente. Testes que importam fixtures/helpers de outros arquivos continuam podendo fazê-lo; importar um helper não executa os testes daquele outro arquivo.
 
-`python scripts/ci_test_suites.py` valida e lista as quantidades por suíte. `python scripts/ci_test_suites.py --suite analytics` executa uma suíte. A execução exige banco migrado quando os testes da suíte usam PostgreSQL. Qualquer skip faz o runner retornar erro no CI.
+Em `backend/`, `python scripts/ci_test_suites.py` valida e lista as quantidades por suíte. `python scripts/ci_test_suites.py --suite analytics` executa uma suíte. A execução exige banco migrado quando os testes da suíte usam PostgreSQL. Qualquer skip faz o runner retornar erro no CI.
 
 ## Etapas futuras
 

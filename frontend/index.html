@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mesa Tática | Football Analytics</title>
+  <link rel="stylesheet" href="styles.css?v=entrada">
+  <script type="module" src="study.js?v=entrada"></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow"><a class="home-link" href="inicio.html">Football Analytics</a> <span> / </span> Mesa Tática</p>
+    <details id="match-picker" hidden>
+      <summary>Escolher partida</summary>
+      <form id="match-picker-form">
+        <div class="match-picker-filters">
+          <label>Competição <select id="match-competition"></select></label>
+          <label>Temporada <select id="match-season"></select></label>
+          <label>Seleção <input id="match-search" type="search" placeholder="Buscar por equipe"></label>
+          <label>Fase <select id="match-stage"></select></label>
+        </div>
+        <label>Partida <select id="match-choice"></select></label>
+        <button type="submit">Abrir análise</button>
+      </form>
+      <p id="match-count" class="note" role="status"></p>
+    </details>
+    <p id="match-picker-error" class="note" role="status" hidden></p>
+    <p id="match-meta"></p>
+    <h1 id="match-title">Estudo de partida</h1>
+    <p id="shootout" hidden></p>
+  </header>
+  <nav aria-label="Áreas de análise">
+    <button type="button" data-page="overview" aria-current="page">Visão geral</button>
+    <button type="button" data-page="attack">Ataque</button>
+    <button type="button" data-page="defense">Defesa</button>
+    <button type="button" data-page="dribble">Drible</button>
+    <button type="button" data-page="goalkeepers">Goleiros</button>
+    <button type="button" data-page="passes">Passes</button>
+    <a id="teams-link" href="equipes.html">Equipes</a>
+  </nav>
+  <div class="filters">
+    <label>Equipe <select id="team" disabled><option value="">Ambas</option></select></label>
+    <label>Jogador <select id="player" disabled><option value="">Todos</option></select></label>
+    <label>Períodos <select id="period" disabled><option value="">Jogo completo</option></select></label>
+    <label>Cores do mapa <select id="map-palette">
+      <option value="contrast">Alto contraste</option>
+      <option value="classic">Clássica</option>
+      <option value="monochrome">Monocromática</option>
+    </select></label>
+  </div>
+  <p id="status" role="status">Consultando a partida no banco local…</p>
+  <div id="study" hidden>
+    <ul id="map-legend" class="map-legend" aria-label="Legenda das equipes"></ul>
+    <div id="overview" class="overview">
+      <section>
+        <div class="panel-head">
+          <h2>Evolução de xG</h2>
+          <div class="exports" aria-label="Exportar gráfico de xG">
+            <button type="button" data-export="evolution" data-format="svg">SVG</button>
+            <button type="button" data-export="evolution" data-format="png">PNG</button>
+          </div>
+        </div>
+        <div id="evolution"></div>
+        <p class="note" id="xg-note"></p>
+      </section>
+      <section>
+        <h2>Comparação</h2>
+        <table id="metrics"></table>
+      </section>
+    </div>
+    <div id="attack-views" class="passes-views" role="group" aria-label="Visualização de ataque" hidden>
+      <button type="button" data-goal-view="field" aria-pressed="true">Mapa de finalizações</button>
+      <button type="button" data-goal-view="goal" aria-pressed="false">Vista do gol</button>
+    </div>
+    <div id="workspace" class="workspace">
+      <section>
+        <div class="panel-head">
+          <h2 id="map-title">Mapa de finalizações</h2>
+          <label id="map-field"><span class="sr">Visualização do campo</span><select id="map-kind">
+            <option value="shots">Finalizações</option><option value="network">Rede de passes</option>
+          </select></label>
+        </div>
+        <label id="shot-outcome-field" hidden>Desfecho do chute <select id="shot-outcome"></select></label>
+        <label id="network-field" hidden>Equipe da rede <select id="network-team"></select></label>
+        <label id="network-window-field" hidden>Trecho <select id="network-window"></select></label>
+        <div id="pitch"></div>
+        <p class="note" id="map-note" aria-live="polite"></p>
+        <div id="overlapping-shots" hidden></div>
+        <div id="attack-goal-details" class="goal-details" aria-live="polite" hidden>
+          <h3>Destinos selecionados</h3><ul></ul>
+        </div>
+        <div class="exports" aria-label="Exportar campo">
+          <button type="button" data-export="pitch" data-format="svg">SVG</button>
+          <button type="button" data-export="pitch" data-format="png">PNG</button>
+        </div>
+      </section>
+      <section id="attack-info" hidden>
+        <h2 id="attack-title" tabindex="-1">Finalizações</h2>
+        <p id="attack-summary"></p>
+        <ol id="shot-list"></ol>
+      </section>
+    </div>
+    <div id="defense" class="workspace is-attack" hidden>
+      <section>
+        <div class="panel-head">
+          <h2>Mapa defensivo</h2>
+          <label>Ações <select id="defense-group">
+            <option value="all">Todas</option><option value="recoveries">Recuperações e interceptações</option>
+            <option value="duels">Duelos</option><option value="pressure">Pressão</option>
+            <option value="blocks_clearances">Bloqueios e cortes</option><option value="fouls">Faltas</option>
+            <option value="aerials">Disputas aéreas</option>
+          </select></label>
+        </div>
+        <div id="defense-field"></div>
+        <p class="note" id="defense-note"></p>
+        <div class="exports" aria-label="Exportar mapa defensivo">
+          <button type="button" data-export="defense-field" data-format="svg">SVG</button>
+          <button type="button" data-export="defense-field" data-format="png">PNG</button>
+        </div>
+      </section>
+      <section>
+        <h2>Ações por equipe</h2>
+        <table id="defense-summary"></table>
+        <div id="defense-events" aria-live="polite" hidden>
+          <h3>Ações neste ponto</h3>
+          <ul></ul>
+        </div>
+      </section>
+    </div>
+    <div id="dribble" class="workspace is-attack" hidden>
+      <section>
+        <div class="panel-head">
+          <h2>Mapa de dribles</h2>
+          <label>Resultado no mapa <select id="dribble-result">
+            <option value="">Todos</option>
+            <option value="complete">Completos</option>
+            <option value="incomplete">Incompletos</option>
+          </select></label>
+        </div>
+        <div id="dribble-field"></div>
+        <p class="note" id="dribble-note"></p>
+        <div class="exports" aria-label="Exportar mapa de dribles">
+          <button type="button" data-export="dribble-field" data-format="svg">SVG</button>
+          <button type="button" data-export="dribble-field" data-format="png">PNG</button>
+        </div>
+      </section>
+      <section>
+        <h2>Dribles no recorte</h2>
+        <table id="dribble-summary"></table>
+        <div id="dribble-events" aria-live="polite" hidden>
+          <h3>Lances selecionados</h3>
+          <ul></ul>
+        </div>
+      </section>
+    </div>
+    <div id="goalkeeper-views" class="passes-views" role="group" aria-label="Visualização de goleiros" hidden>
+      <button type="button" data-goal-view="field" aria-pressed="true">Mapa de chutes enfrentados</button>
+      <button type="button" data-goal-view="goal" aria-pressed="false">Vista do gol</button>
+    </div>
+    <div id="goalkeepers" class="workspace is-attack" hidden>
+      <section>
+        <div class="panel-head">
+          <h2 id="goalkeepers-title">Chutes enfrentados</h2>
+          <label>Resultado no mapa <select id="goalkeepers-result">
+            <option value="">Todos</option>
+            <option value="on_target_save">Defesas no alvo</option>
+            <option value="off_target_save">Defesas fora do alvo</option>
+            <option value="goal_conceded">Gols sofridos</option>
+            <option value="blocked">Bloqueados</option>
+            <option value="off_target">Para fora</option>
+            <option value="post">Na trave</option>
+            <option value="wayward">Sem direção</option>
+            <option value="other_shot" hidden>Outros chutes</option>
+            <option value="review">Em revisão</option>
+          </select></label>
+        </div>
+        <div id="goalkeepers-field"></div>
+        <p class="note" id="goalkeepers-note"></p>
+        <div class="exports" aria-label="Exportar mapa de goleiros">
+          <button type="button" data-export="goalkeepers-field" data-format="svg">SVG</button>
+          <button type="button" data-export="goalkeepers-field" data-format="png">PNG</button>
+        </div>
+      </section>
+      <section>
+        <h2>Goleiros no recorte</h2>
+        <table id="goalkeepers-summary"></table>
+        <p id="goalkeepers-coverage" class="note"></p>
+        <p class="note">O seletor inclui os goleiros identificados nas fontes disponíveis.</p>
+        <div id="goalkeepers-events" aria-live="polite" hidden>
+          <h3>Lances selecionados</h3>
+          <ul></ul>
+        </div>
+      </section>
+    </div>
+    <div id="passes" hidden>
+      <div class="passes-views" role="group" aria-label="Visualização de passes">
+        <button type="button" data-passes-view="map" aria-pressed="true">Mapa de passes</button>
+        <button type="button" data-passes-view="network" aria-pressed="false">Rede de passes</button>
+      </div>
+      <div class="workspace is-attack">
+      <section>
+        <div class="panel-head">
+          <h2 id="passes-title">Mapa de passes</h2>
+          <label id="passes-team-field" hidden>Equipe da rede <select id="passes-team"></select></label>
+          <label id="passes-window-field" hidden>Trecho <select id="passes-window"></select></label>
+          <label id="passes-outcome-field">Resultado no mapa <select id="passes-outcome">
+            <option value="">Todos</option>
+            <option value="complete">Completos</option>
+            <option value="not_completed">Não completados</option>
+            <option value="unknown">Desconhecidos</option>
+          </select></label>
+        </div>
+        <div id="passes-field"></div>
+        <p class="note" id="passes-note"></p>
+        <div class="exports" aria-label="Exportar visualização de passes">
+          <button type="button" data-export="passes-field" data-format="svg">SVG</button>
+          <button type="button" data-export="passes-field" data-format="png">PNG</button>
+        </div>
+      </section>
+      <section>
+        <h2>Passes no recorte</h2>
+        <table id="passes-summary"></table>
+        <details id="passes-roster" hidden><summary>Escalação em campo no trecho</summary><ul></ul></details>
+        <label class="connection-picker"><span id="passes-picker-label">Inspecionar passe</span><select id="passes-connection" disabled></select></label>
+        <div id="passes-events" aria-live="polite" hidden>
+          <h3></h3>
+          <p id="passes-detail-note" class="note"></p>
+          <ul></ul>
+        </div>
+      </section>
+    </div>
+    </div>
+    <p id="export-status" class="note" role="status"></p>
+  </div>
+</main>
+</body>
+</html>

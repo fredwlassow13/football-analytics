@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Equipes | Mesa Tática</title>
+  <link rel="stylesheet" href="styles.css?v=ordenacao-colunas">
+  <script type="module" src="equipes.js?v=ataque"></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow"><a class="home-link" href="inicio.html">Football Analytics</a> <span> / </span> Mesa Tática</p>
+    <a id="back-to-match" href="./">Voltar à partida</a>
+    <h1>Equipes</h1>
+  </header>
+  <nav aria-label="Análises por equipe">
+    <button type="button" data-study="dribbles" aria-current="page">Dribles</button>
+    <button type="button" data-study="attack">Ataque</button>
+  </nav>
+  <div class="filters">
+    <label>Edição <select id="edition" disabled></select></label>
+    <label>Unidade <select id="rate">
+      <option value="game">Por jogo</option>
+      <option value="90">Por 90 minutos</option>
+    </select></label>
+    <label>Ordenar por <select id="order">
+      <option value="name:asc">Equipe (A–Z)</option>
+      <option value="name:desc">Equipe (Z–A)</option>
+      <option value="attempted:desc" selected>Mais dribles tentados</option>
+      <option value="attempted:asc">Menos dribles tentados</option>
+      <option value="completed:desc">Mais dribles completos</option>
+      <option value="completed:asc">Menos dribles completos</option>
+      <option value="scheduled_matches:desc">Mais partidas</option>
+      <option value="scheduled_matches:asc">Menos partidas</option>
+      <option value="covered_matches:desc">Mais jogos cobertos</option>
+      <option value="covered_matches:asc">Menos jogos cobertos</option>
+    </select></label>
+  </div>
+  <p id="ranking-status" role="status">Consultando as edições…</p>
+  <div id="team-study" class="team-study" hidden>
+    <section>
+      <h2 id="ranking-heading">Ranking de dribles</h2>
+      <table id="dribble-ranking"></table>
+    </section>
+    <section>
+      <div class="panel-head">
+        <h2>Evolução jogo a jogo</h2>
+        <label>Equipe <select id="ranking-team"></select></label>
+      </div>
+      <div id="team-trend"></div>
+      <p id="ranking-note" class="note"></p>
+      <table id="team-games"></table>
+    </section>
+  </div>
+</main>
+</body>
+</html>

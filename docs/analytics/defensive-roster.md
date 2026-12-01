@@ -1,5 +1,7 @@
 # Resumo defensivo dos jogadores listados e participação
 
+Execute os comandos Python a partir de `backend/`, com o ambiente virtual da raiz ativo.
+
 Implementado em `ingestion/defensive_roster.py`, política `1.0.0`. A junção usa
 ID externo de jogador e valida equipe, partida, fornecedor, titularidade e
 igualdade dos períodos. A saída inclui uma linha para cada listado, inclusive
@@ -66,7 +68,7 @@ convencionais, tempo de bola em jogo ou elegibilidade no período 5.
 
 ```sh
 python scripts/verify_defensive_roster.py --database-url "$DATABASE_URL" \
-  --match-id 3869685 --output outputs/defense/roster-verification.json
+  --match-id 3869685 --output ../outputs/defense/roster-verification.json
 ```
 
 O comando lê somente dados locais. Escolhe o cálculo de participação mais recente

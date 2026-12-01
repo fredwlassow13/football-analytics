@@ -15,7 +15,9 @@ services:
       timeout: 3s
       retries: 10
   migrate:
-    build: .
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
     environment:
       DATABASE_URL: postgresql+psycopg://football:football_local@db:5432/football
     command: ["alembic", "upgrade", "head"]
@@ -23,7 +25,9 @@ services:
       db:
         condition: service_healthy
   backend:
-    build: .
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
     environment:
       DATABASE_URL: postgresql+psycopg://football:football_local@db:5432/football
     ports:

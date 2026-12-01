@@ -67,14 +67,14 @@ duração em vantagem, empate ou desvantagem nesta entrega.
 
 ## Gerar PNG e JSON
 
-Na raiz do projeto, com os payloads locais já auditados:
+Em `backend/`, com os payloads locais já auditados:
 
 ```sh
-.venv/bin/python -m football_analytics.visualization.match_evolution \
-  --events outputs/audits/statsbomb-2022-2026-11-13/sources/events/3869685.json \
-  --matches outputs/audits/statsbomb-2022-2026-11-13/sources/matches/43/106.json \
+../.venv/bin/python -m football_analytics.visualization.match_evolution \
+  --events ../outputs/audits/statsbomb-2022-2026-11-13/sources/events/3869685.json \
+  --matches ../outputs/audits/statsbomb-2022-2026-11-13/sources/matches/43/106.json \
   --match-id 3869685 \
-  --output-dir outputs/plots/match-evolution/3869685
+  --output-dir ../outputs/plots/match-evolution/3869685
 ```
 
 O comando exige uma pasta nova, confere o placar final contra o cadastro da
@@ -102,10 +102,10 @@ os pontos ofensivos de cada equipe usados nas curvas da final.
 Reproduzir a conferência em lote (usar um novo caminho de saída):
 
 ```sh
-.venv/bin/python scripts/verify_match_evolution.py \
-  --events-dir outputs/audits/statsbomb-2022-2026-11-13/sources/events \
-  --matches outputs/audits/statsbomb-2022-2026-11-13/sources/matches/43/106.json \
-  --output outputs/verifications/match-evolution-check.json
+../.venv/bin/python scripts/verify_match_evolution.py \
+  --events-dir ../outputs/audits/statsbomb-2022-2026-11-13/sources/events \
+  --matches ../outputs/audits/statsbomb-2022-2026-11-13/sources/matches/43/106.json \
+  --output ../outputs/verifications/match-evolution-check.json
 ```
 
 `--match-id` é opcional e repetível. O relatório registra sucessos, falhas e

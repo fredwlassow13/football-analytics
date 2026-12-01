@@ -1,5 +1,7 @@
 # Executor por situação do placar — primeira integração
 
+Execute os comandos Python a partir de `backend/`, com o ambiente virtual da raiz ativo.
+
 Extensão explícita `score_state_contract_version=1.0.0`, implementada em
 `analytics/score_state_execution.py` e encaminhada pelo `execute_query`/`run_query`
 existentes. Os contratos e consultas MetricQuery comuns permanecem inalterados.
@@ -101,10 +103,10 @@ Também compara o placar reconstruído bruto com o cadastro de partidas. Não
 executa SQL nem confirma os dados de uma instalação de banco do usuário.
 
 ```sh
-.venv/bin/python scripts/verify_score_state_executor.py \
-  --events-dir outputs/audits/statsbomb-2022-2026-11-13/sources/events \
-  --matches outputs/audits/statsbomb-2022-2026-11-13/sources/matches/43/106.json \
-  --output outputs/verifications/score-state-executor.json
+../.venv/bin/python scripts/verify_score_state_executor.py \
+  --events-dir ../outputs/audits/statsbomb-2022-2026-11-13/sources/events \
+  --matches ../outputs/audits/statsbomb-2022-2026-11-13/sources/matches/43/106.json \
+  --output ../outputs/verifications/score-state-executor.json
 ```
 
 A saída exige caminho novo. A próxima conferência no ambiente do usuário pode

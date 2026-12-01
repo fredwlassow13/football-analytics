@@ -1,5 +1,7 @@
 # Contexto de bola parada e jogo corrido
 
+Execute os comandos Python a partir de `backend/`, com o ambiente virtual da raiz ativo.
+
 Política `source_event_play_pattern`, versão `1.0.0`. Implementada em
 `ingestion/play_phase.py`, com classificação por evento, composição por fragmento
 e seleção de ações normalizadas para os agregadores de criação, progressão e xG.

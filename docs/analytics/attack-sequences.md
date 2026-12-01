@@ -1,5 +1,7 @@
 # Ataques observados e paralisações
 
+Execute os comandos Python a partir de `backend/`, com o ambiente virtual da raiz ativo.
+
 Política `observed_control_spells`, versão `1.0.0`, em
 `ingestion/attack_sequences.py`. Reconstrói sequências ofensivas a partir das
 ações e evidências de limites, mantendo a ligação com os fragmentos da fonte.

@@ -1,5 +1,7 @@
 # Escalações, participação e baseline a partir de fontes auditadas
 
+Execute os comandos Python a partir de `backend/`, com o ambiente virtual da raiz ativo.
+
 ## Carga offline
 
 `football_analytics.ingestion.audited_roster` reutiliza os normalizadores e persistidores existentes. Não baixa arquivos: usa `downloads.json` e `sources/events`/`sources/lineups` do cache auditado. Confere status, URL por partida e SHA-256 dos dois arquivos.
@@ -7,11 +9,11 @@
 Sem `--apply`, apenas valida arquivos e reconstrói participação/ocupação coletiva. Esse modo **não consulta nem concilia o cadastro do banco**. A carga efetiva resolve os vínculos de partida/equipe, cria jogadores e escalações ausentes e grava os cálculos de participação numa transação por partida. Falhas de uma partida não interrompem a verificação das demais; aparecem no relatório, com código de saída 1 se houver falhas.
 
 ```sh
-.venv/bin/python -m football_analytics.ingestion.audited_roster \
+../.venv/bin/python -m football_analytics.ingestion.audited_roster \
   --database-url "$DATABASE_URL" \
-  --audit-dir outputs/audits/statsbomb-2022-2026-11-13 \
+  --audit-dir ../outputs/audits/statsbomb-2022-2026-11-13 \
   --all-audited \
-  --output outputs/roster/preflight.json
+  --output ../outputs/roster/preflight.json
 ```
 
 Acrescentar `--apply` para persistir. `--match-ids ID ID` permite selecionar partidas em vez de `--all-audited`. A seleção completa percorre os eventos com status 200 do manifesto; a ausência ou inconsistência da escalação correspondente produz falha, sem omissão silenciosa.
@@ -31,10 +33,10 @@ Na Copa 2022 foram encontrados sete IDs com variações, afetando nove partidas:
 `football_analytics.ingestion.tournament_baseline` usa os cálculos ofensivos/defensivos existentes e a conciliação de placar para produzir linhas equipe–partida, agregados por equipe, totais e proveniência por partida. Não depende dos scripts antigos de outputs, não fixa 64 partidas e não fixa nomes, hashes ou caminhos de uma competição.
 
 ```sh
-.venv/bin/python -m football_analytics.ingestion.tournament_baseline \
+../.venv/bin/python -m football_analytics.ingestion.tournament_baseline \
   --database-url "$DATABASE_URL" \
   --match-ids 3869151 3869321 3857271 \
-  --output outputs/analysis/pilot-baseline.json
+  --output ../outputs/analysis/pilot-baseline.json
 ```
 
 A CLI usa uma transação `REPEATABLE READ`, somente de leitura, e grava um JSON com os hashes e IDs dos payloads utilizados. Chamadores da função Python devem gerenciar sua transação; para múltiplas partidas recomenda-se o mesmo isolamento. A seleção de fontes segue o verificador existente (últimas fontes armazenadas), e o relatório registra a seleção efetiva. Reproduzir uma versão histórica exigirá seleção explícita dos payloads, ainda não oferecida nessa CLI.

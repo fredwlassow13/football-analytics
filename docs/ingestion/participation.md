@@ -1,5 +1,7 @@
 # Pipeline de participação da partida
 
+Execute os comandos Python a partir de `backend/`, com o ambiente virtual da raiz ativo.
+
 ## Pré-requisitos e ordem
 
 Banco migrado, competição/temporada, equipes, partida, jogadores, escalações e

@@ -1,0 +1,361 @@
+{
+  "match_ids": [
+    "3857254",
+    "3857255",
+    "3857256",
+    "3857257",
+    "3857258",
+    "3857259",
+    "3857260",
+    "3857261",
+    "3857262",
+    "3857263",
+    "3857264",
+    "3857265",
+    "3857266",
+    "3857267",
+    "3857268",
+    "3857269",
+    "3857270",
+    "3857271",
+    "3857272",
+    "3857273",
+    "3857274",
+    "3857275",
+    "3857276",
+    "3857277",
+    "3857278",
+    "3857279",
+    "3857280",
+    "3857281",
+    "3857282",
+    "3857283",
+    "3857284",
+    "3857285",
+    "3857286",
+    "3857287",
+    "3857288",
+    "3857289",
+    "3857290",
+    "3857291",
+    "3857292",
+    "3857293",
+    "3857294",
+    "3857295",
+    "3857296",
+    "3857297",
+    "3857298",
+    "3857299",
+    "3857300",
+    "3857301",
+    "3869117",
+    "3869118",
+    "3869151",
+    "3869152",
+    "3869219",
+    "3869220",
+    "3869253",
+    "3869254",
+    "3869321",
+    "3869354",
+    "3869420",
+    "3869486",
+    "3869519",
+    "3869552",
+    "3869684",
+    "3869685"
+  ],
+  "teams": {
+    "779": {
+      "name": "Argentina",
+      "badge_url": "/team-assets/world-cup-2022/png/ar.png",
+      "keepers": [
+        "6312",
+        "6694",
+        "6909"
+      ]
+    },
+    "792": {
+      "name": "Austrália",
+      "badge_url": "/team-assets/world-cup-2022/png/au.png",
+      "keepers": [
+        "16549",
+        "3240",
+        "33564"
+      ]
+    },
+    "782": {
+      "name": "Bélgica",
+      "badge_url": "/team-assets/world-cup-2022/png/be.png",
+      "keepers": [
+        "3509",
+        "3539",
+        "8240"
+      ]
+    },
+    "781": {
+      "name": "Brasil",
+      "badge_url": "/team-assets/world-cup-2022/png/br.png",
+      "keepers": [
+        "25101",
+        "3067",
+        "5547"
+      ]
+    },
+    "2722": {
+      "name": "Camarões",
+      "badge_url": "/team-assets/world-cup-2022/png/cm.png",
+      "keepers": [
+        "15326",
+        "44842",
+        "8064"
+      ]
+    },
+    "1833": {
+      "name": "Canadá",
+      "badge_url": "/team-assets/world-cup-2022/png/ca.png",
+      "keepers": [
+        "15958",
+        "36794",
+        "49259"
+      ]
+    },
+    "795": {
+      "name": "Costa Rica",
+      "badge_url": "/team-assets/world-cup-2022/png/cr.png",
+      "keepers": [
+        "130194",
+        "5597",
+        "97291"
+      ]
+    },
+    "785": {
+      "name": "Croácia",
+      "badge_url": "/team-assets/world-cup-2022/png/hr.png",
+      "keepers": [
+        "16531",
+        "28835",
+        "29342"
+      ]
+    },
+    "776": {
+      "name": "Dinamarca",
+      "badge_url": "/team-assets/world-cup-2022/png/dk.png",
+      "keepers": [
+        "12420",
+        "27038",
+        "3815"
+      ]
+    },
+    "3565": {
+      "name": "Equador",
+      "badge_url": "/team-assets/world-cup-2022/png/ec.png",
+      "keepers": [
+        "32677",
+        "37522",
+        "37742"
+      ]
+    },
+    "768": {
+      "name": "Inglaterra",
+      "badge_url": "/team-assets/world-cup-2022/png/gb-eng.png",
+      "keepers": [
+        "22783",
+        "3468",
+        "3474"
+      ]
+    },
+    "771": {
+      "name": "França",
+      "badge_url": "/team-assets/world-cup-2022/png/fr.png",
+      "keepers": [
+        "3099",
+        "3379",
+        "3543"
+      ]
+    },
+    "770": {
+      "name": "Alemanha",
+      "badge_url": "/team-assets/world-cup-2022/png/de.png",
+      "keepers": [
+        "20055",
+        "4440",
+        "5570"
+      ]
+    },
+    "4885": {
+      "name": "Gana",
+      "badge_url": "/team-assets/world-cup-2022/png/gh.png",
+      "keepers": [
+        "147563",
+        "52091",
+        "8108"
+      ]
+    },
+    "797": {
+      "name": "Irã",
+      "badge_url": "/team-assets/world-cup-2022/png/ir.png",
+      "keepers": [
+        "11224",
+        "124183",
+        "125823",
+        "5227"
+      ]
+    },
+    "778": {
+      "name": "Japão",
+      "badge_url": "/team-assets/world-cup-2022/png/jp.png",
+      "keepers": [
+        "25719",
+        "29366",
+        "3175"
+      ]
+    },
+    "794": {
+      "name": "México",
+      "badge_url": "/team-assets/world-cup-2022/png/mx.png",
+      "keepers": [
+        "26389",
+        "28522",
+        "5577"
+      ]
+    },
+    "788": {
+      "name": "Marrocos",
+      "badge_url": "/team-assets/world-cup-2022/png/ma.png",
+      "keepers": [
+        "139011",
+        "5233",
+        "6785"
+      ]
+    },
+    "941": {
+      "name": "Países Baixos",
+      "badge_url": "/team-assets/world-cup-2022/png/nl.png",
+      "keepers": [
+        "16185",
+        "7838",
+        "8326"
+      ]
+    },
+    "789": {
+      "name": "Polônia",
+      "badge_url": "/team-assets/world-cup-2022/png/pl.png",
+      "keepers": [
+        "11508",
+        "24413",
+        "5669"
+      ]
+    },
+    "780": {
+      "name": "Portugal",
+      "badge_url": "/team-assets/world-cup-2022/png/pt.png",
+      "keepers": [
+        "18866",
+        "32975",
+        "5205"
+      ]
+    },
+    "3566": {
+      "name": "Catar",
+      "badge_url": "/team-assets/world-cup-2022/png/qa.png",
+      "keepers": [
+        "124496",
+        "124510",
+        "130272"
+      ]
+    },
+    "799": {
+      "name": "Arábia Saudita",
+      "badge_url": "/team-assets/world-cup-2022/png/sa.png",
+      "keepers": [
+        "51663",
+        "54149",
+        "5714"
+      ]
+    },
+    "787": {
+      "name": "Senegal",
+      "badge_url": "/team-assets/world-cup-2022/png/sn.png",
+      "keepers": [
+        "17456",
+        "7379",
+        "8870"
+      ]
+    },
+    "786": {
+      "name": "Sérvia",
+      "badge_url": "/team-assets/world-cup-2022/png/rs.png",
+      "keepers": [
+        "15731",
+        "20600",
+        "6698"
+      ]
+    },
+    "791": {
+      "name": "Coreia do Sul",
+      "badge_url": "/team-assets/world-cup-2022/png/kr.png",
+      "keepers": [
+        "37641",
+        "40550",
+        "5619"
+      ]
+    },
+    "772": {
+      "name": "Espanha",
+      "badge_url": "/team-assets/world-cup-2022/png/es.png",
+      "keepers": [
+        "11748",
+        "4127",
+        "9843"
+      ]
+    },
+    "773": {
+      "name": "Suíça",
+      "badge_url": "/team-assets/world-cup-2022/png/ch.png",
+      "keepers": [
+        "17974",
+        "29003",
+        "46313",
+        "5550"
+      ]
+    },
+    "777": {
+      "name": "Tunísia",
+      "badge_url": "/team-assets/world-cup-2022/png/tn.png",
+      "keepers": [
+        "105943",
+        "136296",
+        "5653",
+        "6342"
+      ]
+    },
+    "1839": {
+      "name": "Estados Unidos",
+      "badge_url": "/team-assets/world-cup-2022/png/us.png",
+      "keepers": [
+        "12352",
+        "12746",
+        "21201"
+      ]
+    },
+    "783": {
+      "name": "Uruguai",
+      "badge_url": "/team-assets/world-cup-2022/png/uy.png",
+      "keepers": [
+        "26323",
+        "36710",
+        "5267"
+      ]
+    },
+    "907": {
+      "name": "País de Gales",
+      "badge_url": "/team-assets/world-cup-2022/png/gb-wls.png",
+      "keepers": [
+        "3488",
+        "4584",
+        "9914"
+      ]
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "2305": {
+    "name": "Jamaica",
+    "badge_url": "/team-assets/copa-america-2024/png/jm.png"
+  },
+  "3562": {
+    "name": "Chile",
+    "badge_url": "/team-assets/copa-america-2024/png/cl.png"
+  },
+  "3563": {
+    "name": "Venezuela",
+    "badge_url": "/team-assets/copa-america-2024/png/ve.png"
+  },
+  "3564": {
+    "name": "Bolívia",
+    "badge_url": "/team-assets/copa-america-2024/png/bo.png"
+  },
+  "3567": {
+    "name": "Paraguai",
+    "badge_url": "/team-assets/copa-america-2024/png/py.png"
+  },
+  "769": {
+    "name": "Colômbia",
+    "badge_url": "/team-assets/copa-america-2024/png/co.png"
+  },
+  "784": {
+    "name": "Peru",
+    "badge_url": "/team-assets/copa-america-2024/png/pe.png"
+  },
+  "798": {
+    "name": "Panamá",
+    "badge_url": "/team-assets/copa-america-2024/png/pa.png"
+  }
+}

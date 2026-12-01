@@ -1,5 +1,7 @@
 # Defesa, duelos e jogo aéreo por situação do placar
 
+Execute os comandos Python a partir de `backend/`, com o ambiente virtual da raiz ativo.
+
 Extensão explícita score_state_contract_version=1.2.0, por equipe. As versões
 1.0.0 e 1.1.0 continuam válidas nos escopos anteriores; métricas defensivas
 exigem 1.2.0. Criação pode ser combinada com defesa usando a versão 1.2.0.
@@ -106,11 +108,11 @@ O relatório salva os resultados, as referências do banco e as evidências;
 falhas geram código de saída 1. O arquivo de saída precisa ser novo.
 
 ```sh
-.venv/bin/python scripts/verify_score_state_defense.py \
-  --events-dir outputs/audits/statsbomb-2022-2026-11-13/sources/events \
-  --matches outputs/audits/statsbomb-2022-2026-11-13/sources/matches/43/106.json \
+../.venv/bin/python scripts/verify_score_state_defense.py \
+  --events-dir ../outputs/audits/statsbomb-2022-2026-11-13/sources/events \
+  --matches ../outputs/audits/statsbomb-2022-2026-11-13/sources/matches/43/106.json \
   --database \
-  --output outputs/verifications/score-state-defense-postgresql.json
+  --output ../outputs/verifications/score-state-defense-postgresql.json
 ```
 
 A preparação foi validada com 96 testes focados e conferência local das 64

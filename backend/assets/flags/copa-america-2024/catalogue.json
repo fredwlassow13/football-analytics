@@ -1,0 +1,180 @@
+{
+  "catalogue_version": "1.0.0",
+  "scope": "copa_america_2024_additional_teams",
+  "asset_source": {
+    "repository": "https://github.com/lipis/flag-icons",
+    "version": "v7.3.2",
+    "aspect_ratio": "4:3",
+    "license": "MIT",
+    "license_path": "../world-cup-2022/LICENSE.txt",
+    "converter": "resvg-py 0.5.0"
+  },
+  "team_mapping_source": {
+    "provider": "statsbomb",
+    "competition_id": 223,
+    "season_id": 282,
+    "matches_sha256": "058380b9fe90a51f4a15beb35db08cb6e7f925c840d4d7b5ceb7103da878c857"
+  },
+  "teams": [
+    {
+      "provider": "statsbomb",
+      "external_team_id": "2305",
+      "source_name": "Jamaica",
+      "display_name": "Jamaica",
+      "flag_code": "jm",
+      "svg": {
+        "path": "svg/jm.svg",
+        "sha256": "f837df1ac21a4c64be2c977e2faeb6d6593624703d7c61b71a857fa8355b7f47",
+        "bytes": 401,
+        "source_url": "https://raw.githubusercontent.com/lipis/flag-icons/v7.3.2/flags/4x3/jm.svg"
+      },
+      "png": {
+        "path": "png/jm.png",
+        "sha256": "7ee5f2073012142833634e2744f607307ecadef2f22a95b25b4e1c4c90d58921",
+        "bytes": 2718,
+        "width": 320,
+        "height": 240
+      }
+    },
+    {
+      "provider": "statsbomb",
+      "external_team_id": "3562",
+      "source_name": "Chile",
+      "display_name": "Chile",
+      "flag_code": "cl",
+      "svg": {
+        "path": "svg/cl.svg",
+        "sha256": "bcf0ccdf0999a1cd82061202988e1f6088c2070e3e76794d67cb375ef325ef76",
+        "bytes": 552,
+        "source_url": "https://raw.githubusercontent.com/lipis/flag-icons/v7.3.2/flags/4x3/cl.svg"
+      },
+      "png": {
+        "path": "png/cl.png",
+        "sha256": "0d580e126f44e1c8d070f6728fa650abfb46b3d3bb7ff00ffa6a9f2b7db08ece",
+        "bytes": 1860,
+        "width": 320,
+        "height": 240
+      }
+    },
+    {
+      "provider": "statsbomb",
+      "external_team_id": "3563",
+      "source_name": "Venezuela",
+      "display_name": "Venezuela",
+      "flag_code": "ve",
+      "svg": {
+        "path": "svg/ve.svg",
+        "sha256": "5712f1c63ba0bfa25a853c100cdebfd6698cce98fc2e0ba8d3fab35df541efa1",
+        "bytes": 1206,
+        "source_url": "https://raw.githubusercontent.com/lipis/flag-icons/v7.3.2/flags/4x3/ve.svg"
+      },
+      "png": {
+        "path": "png/ve.png",
+        "sha256": "074e4dc12ed32fd44381080527be4669de862a0f78257ded7b037ff1d2dbfade",
+        "bytes": 3988,
+        "width": 320,
+        "height": 240
+      }
+    },
+    {
+      "provider": "statsbomb",
+      "external_team_id": "3564",
+      "source_name": "Bolivia",
+      "display_name": "Bolívia",
+      "flag_code": "bo",
+      "svg": {
+        "path": "svg/bo.svg",
+        "sha256": "a9fb5c907ee7e5f0223b17385d8635d6e7348eda3ec527c84869fcd9f77bbd82",
+        "bytes": 103314,
+        "source_url": "https://raw.githubusercontent.com/lipis/flag-icons/v7.3.2/flags/4x3/bo.svg"
+      },
+      "png": {
+        "path": "png/bo.png",
+        "sha256": "9491547ec0570800d1567b769a1d2e9968d74d1ceab8aaf102346fc0af99cb23",
+        "bytes": 11555,
+        "width": 320,
+        "height": 240
+      }
+    },
+    {
+      "provider": "statsbomb",
+      "external_team_id": "3567",
+      "source_name": "Paraguay",
+      "display_name": "Paraguai",
+      "flag_code": "py",
+      "svg": {
+        "path": "svg/py.svg",
+        "sha256": "94d13e3c892d50d79fba60cd425381bd553db6f2c3c12ea9d3b8927a92511947",
+        "bytes": 16221,
+        "source_url": "https://raw.githubusercontent.com/lipis/flag-icons/v7.3.2/flags/4x3/py.svg"
+      },
+      "png": {
+        "path": "png/py.png",
+        "sha256": "3a46502ee7fc74f052162796a7b3b961e0b824fe2969e46cd5f7ac9ab08bb364",
+        "bytes": 7360,
+        "width": 320,
+        "height": 240
+      }
+    },
+    {
+      "provider": "statsbomb",
+      "external_team_id": "769",
+      "source_name": "Colombia",
+      "display_name": "Colômbia",
+      "flag_code": "co",
+      "svg": {
+        "path": "svg/co.svg",
+        "sha256": "6bab3c96c1657510c6e49354dd40203c69401bee54da497392ab9267334e5fd4",
+        "bytes": 286,
+        "source_url": "https://raw.githubusercontent.com/lipis/flag-icons/v7.3.2/flags/4x3/co.svg"
+      },
+      "png": {
+        "path": "png/co.png",
+        "sha256": "34ae0eefa3be0495089a1d78a6305ef03dfdb7b36ea43cb3ff373bd4e38521d3",
+        "bytes": 876,
+        "width": 320,
+        "height": 240
+      }
+    },
+    {
+      "provider": "statsbomb",
+      "external_team_id": "784",
+      "source_name": "Peru",
+      "display_name": "Peru",
+      "flag_code": "pe",
+      "svg": {
+        "path": "svg/pe.svg",
+        "sha256": "e9dd299d453d9c173203e60f69623ef2148dbee24b2a1763328e94d4dfece05f",
+        "bytes": 186,
+        "source_url": "https://raw.githubusercontent.com/lipis/flag-icons/v7.3.2/flags/4x3/pe.svg"
+      },
+      "png": {
+        "path": "png/pe.png",
+        "sha256": "a2fd77305a841818a72c96a8c5b59ae961df4f9d11b04cf5daaa083f6a3489dc",
+        "bytes": 870,
+        "width": 320,
+        "height": 240
+      }
+    },
+    {
+      "provider": "statsbomb",
+      "external_team_id": "798",
+      "source_name": "Panama",
+      "display_name": "Panamá",
+      "flag_code": "pa",
+      "svg": {
+        "path": "svg/pa.svg",
+        "sha256": "6181586e499d3bafb6190e0304904662dc31fc878ec8efcfab879455c15e83c4",
+        "bytes": 744,
+        "source_url": "https://raw.githubusercontent.com/lipis/flag-icons/v7.3.2/flags/4x3/pa.svg"
+      },
+      "png": {
+        "path": "png/pa.png",
+        "sha256": "d9826d0880be7eb3aeaca67cad7bbe4c9ef772041948cd50987d7aa04690d76e",
+        "bytes": 2733,
+        "width": 320,
+        "height": 240
+      }
+    }
+  ]
+}
