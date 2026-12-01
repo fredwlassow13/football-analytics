@@ -1,12 +1,13 @@
 # Pipeline CI com suítes paralelas
 
-Lint, Build e as seis suítes de Tests começam de forma independente. Package depende do sucesso de todos eles. Deploy depende de Package; Smoke test depende de Deploy; Notify depende dos jobs anteriores. Os três últimos jobs são placeholders: não realizam ações externas.
+Lint, Build, as seis suítes de Tests e o job de frontend começam de forma independente. Package depende do sucesso de todos eles. Deploy depende de Package; Smoke test depende de Deploy; Notify depende dos jobs anteriores. Os três últimos jobs são placeholders: não realizam ações externas.
 
 ## Jobs ativos
 
 - Lint: Ruff, formatação, mypy e validação do manifesto de suítes.
 - Build: constrói a imagem Docker do Dockerfile existente, identifica pelo SHA do commit e exporta a imagem como artefato intermediário por um dia.
 - Tests: matriz de analytics, ingestion, integrations, scripts, visualization e api; fail-fast desativado para permitir relatórios de todas as suítes. Cada job tem PostgreSQL 17 próprio, verificação de saúde e variáveis DATABASE_URL/TEST_DATABASE_URL apontando somente para o banco daquele job. Antes dos testes, aplica upgrade, downgrade e upgrade das migrações. O serviço e seus dados são descartados pelo GitHub ao finalizar o job.
+- Mesa Tática browser smoke tests executa a suíte Playwright de `frontend/tests/` e o smoke test de navegação no Chromium. Os dois usam respostas simuladas da API e dispensam PostgreSQL. O relatório JUnit da suíte fica no artefato `test-results-frontend`.
 - Package: reaproveita a imagem produzida pelo Build, comprime, gera SHA256SUMS e armazena o pacote por sete dias. Não publica imagem em registry nem cria release.
 
 Os relatórios JUnit são armazenados por suíte durante 14 dias, inclusive após falhas de testes. Concorrência cancela execuções anteriores do mesmo workflow/ref. As permissões do token são apenas contents: read.

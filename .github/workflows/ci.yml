@@ -110,9 +110,49 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+  frontend:
+    name: Mesa Tática browser smoke tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Run frontend Playwright suite
+        env:
+          PLAYWRIGHT_JUNIT_OUTPUT_FILE: test-results/junit.xml
+        run: npm test -- --workers=1 --reporter=line,junit
+      - name: Check match navigation in Chromium
+        env:
+          NODE_PATH: ${{ github.workspace }}/frontend/node_modules
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 &
+          trap 'kill "$!"' EXIT
+          curl --fail --retry 10 --retry-connrefused http://127.0.0.1:8765/ --output /dev/null
+          node ../.github/scripts/mesa-smoke.cjs
+      - name: Upload frontend test report
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-frontend
+          path: frontend/test-results/
+          if-no-files-found: warn
+          retention-days: 14
+
   package:
     name: Package
-    needs: [lint, build, tests]
+    needs: [lint, build, tests, frontend]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

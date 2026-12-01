@@ -77,3 +77,18 @@ com a [lista oficial da FIFA](https://fdp.fifa.org/assetspublic/ce44/pdf/SquadLi
 por seleção e camisa. Para outras partidas, usa os goleiros identificados nos
 eventos disponíveis. A Vista do gol explicita quando o desfecho é gol e o ponto
 de cruzamento da linha está indisponível nas coordenadas.
+
+## Testar o frontend
+
+Com Node.js e Python 3 instalados, execute na pasta `frontend`:
+
+```sh
+npm ci
+npx playwright install chromium
+npm test
+```
+
+O Playwright inicia um servidor local para carregar a página no Chromium.
+Os testes cobrem o catálogo da tela Início, o seletor de partidas, os rankings
+da tela Equipes e as seis abas da análise de partida. As respostas da API são
+simuladas para rodar sem o PostgreSQL.
