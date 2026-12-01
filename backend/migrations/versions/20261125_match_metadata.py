@@ -7,6 +7,7 @@ revision = "20261125_match_metadata"
 down_revision = "d33443038be0"
 branch_labels = None
 depends_on = None
+SHOOTOUT_CONSTRAINT = "ck_matches_ck_matches_shootout_pair"
 
 
 def upgrade() -> None:
@@ -17,7 +18,7 @@ def upgrade() -> None:
     ):
         op.add_column("matches", sa.Column(name, kind, nullable=True), schema="core")
     op.create_check_constraint(
-        "ck_matches_shootout_pair",
+        op.f(SHOOTOUT_CONSTRAINT),
         "matches",
         "(home_shootout IS NULL AND away_shootout IS NULL) OR "
         "(home_shootout IS NOT NULL AND away_shootout IS NOT NULL AND "
@@ -66,6 +67,7 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
-    op.drop_constraint("ck_matches_shootout_pair", "matches", schema="core")
+    # Use the physical name already created by the check constraint naming convention.
+    op.drop_constraint(op.f(SHOOTOUT_CONSTRAINT), "matches", type_="check", schema="core")
     for name in ("away_shootout", "home_shootout", "stage"):
         op.drop_column("matches", name, schema="core")
